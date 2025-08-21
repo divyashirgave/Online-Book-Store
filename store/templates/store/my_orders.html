@@ -1,0 +1,103 @@
+{% extends 'store/base.html' %}
+
+{% block title %}My Orders{% endblock %}
+
+{% block content %}
+    <div class="container mt-5">
+        <h1 class="mb-4">Your Orders</h1>
+
+        {% if orders %}
+            <table class="table table-bordered table-hover">
+                <thead class="table-secondary"> <!-- Bootstrap class for header background -->
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Book</th>
+                        <th>Quantity</th>
+                        <th>Total Price</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                        {% for item in order.orderitem_set.all %}  {# Fetch items related to the order #}
+                            <tr>
+                                <td>{{ order.id }}</td>
+                                <td>{{ item.book.title }}</td>
+                                <td>{{ item.quantity }}</td>
+                                <td>${{ item.price }}</td>
+                                <td>
+                                    {% if order.status == "Cancelled" %}
+                                        <span class="text-danger">Cancelled</span>
+                                    {% else %}
+                                        <span class="text-primary">{{ order.status }}</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if order.status != "Cancelled" %}
+                                        <form method="post" action="{% url 'cancel_order' order.id %}">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn btn-danger btn-sm">Cancel Order</button>
+                                        </form>
+                                    {% else %}
+                                        <span class="text-muted">No Action</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="text-center">You have no orders yet.</p>
+        {% endif %}
+    </div>
+
+    <!-- Internal CSS to customize table borders and hover effects -->
+    <style>
+        /* Add border color to the table */
+        .table-bordered {
+            border: 2px solid black;
+        }
+
+        /* Add border color to table cells */
+        .table-bordered th, .table-bordered td {
+            border: 2px solid black;
+        }
+
+        /* Add hover effect for rows */
+        .table-hover tbody tr:hover {
+            background-color: green; /* Light gray background on hover */
+        }
+
+        /* Customize the Cancel Order button */
+        .btn-danger {
+            background-color: #e74a3b;
+            border-color: #e74a3b;
+        }
+
+        .btn-danger:hover {
+            background-color: #c0392b;
+            border-color: #c0392b;
+        }
+
+        /* Text styling for the status */
+        .text-danger {
+            font-weight: bold;
+        }
+
+        .text-primary {
+            font-weight: bold;
+        }
+
+        .text-muted {
+            font-style: italic;
+        }
+
+        .text-center p {
+            font-size: 1.2rem;
+            color: #6c757d;
+        }
+    </style>
+
+{% endblock %}

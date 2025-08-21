@@ -1,0 +1,52 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}About Us - Online Bookstore{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center text-primary">About Us</h2>
+    <hr>
+
+    <div class="row">
+        <div class="col-md-6">
+            <img src="{% static 'images/bookstore.jpg' %}" alt="Bookstore Image" class="img-fluid rounded shadow w-100" style="height: 400px; object-fit: cover;">
+        </div>
+        <div class="col-md-6">
+            <h3 class="text-dark">Welcome to Online Bookstore</h3>
+            <p class="text-muted">
+                Our mission is to bring knowledge closer to everyone. Whether you're a student, a professional,
+                or just a book lover, we provide a vast collection of books across various categories like fiction,
+                science, history, and more.
+            </p>
+            <p class="text-muted">
+                With a user-friendly experience and secure transactions, we ensure that you get the best books at
+                the best prices. Enjoy fast delivery and excellent customer support.
+            </p>
+            <a href="{% url 'all_books' %}" class="btn btn-primary">Browse Books</a>
+        </div>
+    </div>
+
+  
+    <div class="mt-5">
+        <h3 class="text-center">Why Choose Us?</h3>
+        <div class="row text-center">
+            <div class="col-md-4">
+                <i class="bi bi-book display-4 text-success"></i>
+                <h4 class="mt-2">Wide Collection</h4>
+                <p>We have books from different genres and categories for all readers.</p>
+            </div>
+            <div class="col-md-4">
+                <i class="bi bi-truck display-4 text-danger"></i>
+                <h4 class="mt-2">Fast Delivery</h4>
+                <p>We ensure quick and safe delivery of your books.</p>
+            </div>
+            <div class="col-md-4">
+                <i class="bi bi-shield-lock display-4 text-warning"></i>
+                <h4 class="mt-2">Secure Payment</h4>
+                <p>All transactions are protected with advanced security.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

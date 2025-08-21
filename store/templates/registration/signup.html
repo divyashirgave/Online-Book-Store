@@ -1,0 +1,184 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}Sign Up - Online Bookstore{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: url('{% static "images/s3.jpg" %}') no-repeat center center/cover;
+        font-family: Arial, sans-serif;
+    }
+
+    .signup-container {
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1));
+        backdrop-filter: blur(10px);
+        box-shadow: 0px 0px 24px rgba(0, 0, 0, 0.3);
+        border-radius: 15px;
+        padding: 30px;
+        text-align: center;
+        color: black;
+        width: 100%;
+        max-width: 400px;
+    }
+
+    .signup-container h2 {
+        margin-bottom: 20px;
+        background: linear-gradient(to right, #ff512f, #dd2476);
+        
+        color: transparent;
+    }
+
+    .input-group label {
+        color: black;
+        font-weight: bold;
+    }
+
+    .input-group input {
+        width: 100%;
+        padding: 12px;
+        border-radius: 8px;
+        border: none;
+        outline: none;
+        font-size: 16px;
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.2);
+        transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .input-group input:focus {
+        background: white;
+        color: black;
+    }
+
+    .error-message {
+        color: red;
+        font-size: 0.875rem;
+        margin-top: 5px;
+        text-align: left;
+    }
+
+    .signup-btn, .login-btn {
+        width: 100%;
+        padding: 12px;
+        font-weight: bold;
+        border: none;
+        border-radius: 26px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: 0.3s;
+    }
+
+    .signup-btn {
+        background: linear-gradient(45deg, #FFD700, #FF8C00);
+        color: black;
+        box-shadow: 0px 3px 5px rgba(0, 0, 0, 0.3);
+    }
+
+    .login-btn {
+        margin-top: 15px;
+        background: linear-gradient(45deg, #FF416C, #FF4B2B);
+        color: black;
+        box-shadow: 0px 3px 5px rgba(0, 0, 0, 0.3);
+        text-decoration: none;
+        display: block;
+        text-align: center;
+    }
+
+    .signup-btn:hover, .login-btn:hover {
+        opacity: 0.8;
+        transform: scale(1.05);
+        color:white;
+    }
+</style>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-4">
+            <div class="signup-container">
+                <form method="POST">
+                    {% csrf_token %}
+                    <h2>Sign Up</h2>
+
+                    
+                    <div class="row mb-3 align-items-center">
+                        <div class="col-4 text-end">
+                            <label for="{{ form.username.id_for_label }}" class="fw-bold">Username:</label>
+                        </div>
+                        <div class="col-8">
+                            <input type="text" name="username" class="form-control {% if form.username.errors %}is-invalid{% endif %}" value="{{ form.username.value }}" required>
+                            {% if form.username.errors %}
+                                <div class="error-message">
+                                    {% for error in form.username.errors %}
+                                        <p>{{ error }}</p>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    
+                    <div class="row mb-3 align-items-center">
+                        <div class="col-4 text-end">
+                            <label for="{{ form.email.id_for_label }}" class="fw-bold">Email:</label>
+                        </div>
+                        <div class="col-8">
+                            <input type="email" name="email" class="form-control {% if form.email.errors %}is-invalid{% endif %}" value="{{ form.email.value }}" required>
+                            {% if form.email.errors %}
+                                <div class="error-message">
+                                    {% for error in form.email.errors %}
+                                        <p>{{ error }}</p>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    
+                    <div class="row mb-3 align-items-center">
+                        <div class="col-4 text-end">
+                            <label for="{{ form.password1.id_for_label }}" class="fw-bold">Password:</label>
+                        </div>
+                        <div class="col-8">
+                            <input type="password" name="password1" class="form-control {% if form.password1.errors %}is-invalid{% endif %}" required>
+                            {% if form.password1.errors %}
+                                <div class="error-message">
+                                    {% for error in form.password1.errors %}
+                                        <p>{{ error }}</p>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    
+                    <div class="row mb-3 align-items-center">
+                        <div class="col-4 text-end">
+                            <label for="{{ form.password2.id_for_label }}" class="fw-bold">Confirm Password:</label>
+                        </div>
+                        <div class="col-8">
+                            <input type="password" name="password2" class="form-control {% if form.password2.errors %}is-invalid{% endif %}" required>
+                            {% if form.password2.errors %}
+                                <div class="error-message">
+                                    {% for error in form.password2.errors %}
+                                        <p>{{ error }}</p>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn signup-btn">Sign Up</button>
+
+                    <a href="{% url 'login' %}" class="btn login-btn">Already have an account? Login</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'store/base.html' %}
+{% block content %}
+
+<div class="container mt-5">
+    <h2 class="text-center">My Account</h2>
+    <hr>
+
+    <!-- User Profile Update Form -->
+    <div class="card p-4 shadow-sm">
+        <form method="POST">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label class="form-label">Username</label>
+                <input type="text" name="username" class="form-control" value="{{ user.username }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" name="email" class="form-control" value="{{ user.email }}" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Update Profile</button>
+        </form>
+
+        <a href="{% url 'change_password' %}" class="btn btn-warning mt-3">Change Password</a>
+    </div>
+
+    <a href="{% url 'logout' %}" class="btn btn-danger mt-4">Logout</a>
+</div>
+
+{% endblock %}

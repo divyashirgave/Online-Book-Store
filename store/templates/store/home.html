@@ -1,0 +1,88 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    /* Ensure full width for navbar and all sections */
+.navbar, .home-container, #about, #contact {
+    width: 100%;
+    max-width: 100%;
+}
+
+/* Prevent unwanted margins or padding */
+body, html {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; /* Avoid horizontal scroll */
+}
+
+/* Ensure sections align properly */
+section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+</style>
+
+<!-- Home Section -->
+<section id="home" class="home-container w-100"
+    style="background-image: url('{% static 'images/bookstore1.jpg' %}'); background-size: cover; background-position: center; background-repeat: no-repeat;
+    height: 85vh; min-height: 617px; margin-top: -8px; width:120%">
+
+    <div class="home-overlay" data-aos="fade-up" data-aos-duration="1500">
+        <h1 class="display-4">Welcome to Online Bookstore</h1>
+        <p class="lead">Find your favorite books at the best prices.</p>
+        <a href="{% url 'all_books' %}" class="btn btn-lg btn-primary">Browse Books</a>
+    </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="w-100  d-flex align-items-center py-5"
+    style="height: 85vh; min-height: 655px; background-color: rgb(211 232 255) !important;">
+    <div class="container">
+        <h2 class="text-dark text-center" data-aos="fade-down" data-aos-duration="1200">About Us</h2>
+        <hr>
+        <div class="row align-items-center">
+            <div class="col-md-6" data-aos="fade-right" data-aos-duration="1500">
+                <img src="{% static 'images/about1.jpg' %}" alt="Bookstore Image"
+                     class="img-fluid rounded shadow w-100" style="height: 350px; object-fit: cover;">
+            </div>
+            <div class="col-md-6 text-start" data-aos="fade-left" data-aos-duration="1500">
+                <p class="text-muted">
+                    Our mission is to bring knowledge closer to everyone. Whether you're a student, a professional,
+                    or just a book lover, we provide a vast collection of books across various categories like fiction,
+                    science, history, and more.
+                </p>
+                <p class="text-muted">
+                    With a user-friendly experience and secure transactions, we ensure that you get the best books at
+                    the best prices. Enjoy fast delivery and excellent customer support.
+                </p>
+                <a href="{% url 'all_books' %}" class="btn btn-primary">Explore Books</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="w-100 d-flex align-items-center text-center py-5"
+    style="height: 85vh; min-height: 617px; background-color:rgb(221 236 243) !important; ">
+    <div class="container" data-aos="zoom-in" data-aos-duration="1200">
+        <h2 class="text-dark">Contact Us</h2>
+        <hr class="w-25 mx-auto">
+        <p class="text-muted fs-5">📧 Email: <strong>support@onlinebookstore.com</strong></p>
+        <p class="text-muted fs-5">📞 Phone: <strong>+1234567890</strong></p>
+        <p class="text-muted fs-5">📍 Address: 123, Book Street, Knowledge City</p>
+        <a href="mailto:support@onlinebookstore.com" class="btn btn-primary btn-lg mt-3">Send an Email</a>
+    </div>
+</section>
+
+
+<!-- Footer (Only on Home Page) -->
+<footer class=" text-white text-center py-3" style="color:black;">
+    &copy; 2025 Online Bookstore. All rights reserved.
+</footer>
+
+{% endblock %}
